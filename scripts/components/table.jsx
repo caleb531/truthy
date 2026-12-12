@@ -72,11 +72,15 @@ class TableComponent {
             oninput={(inputEvent) => this.updateExpressionString(inputEvent)}
           >
             {this.app.variables.map((variable) => {
-              return <th className="variable">{variable.name ? variable.name : '?'}</th>;
+              return (
+                <th scope="col" className="variable">
+                  {variable.name ? variable.name : '?'}
+                </th>
+              );
             })}
             {this.app.expressions.map((expression, e) => {
               return (
-                <th className="expression" data-index={e}>
+                <th scope="col" className="expression" data-index={e}>
                   <div className="has-controls">
                     <div className="control control-add"></div>
                     {this.app.expressions.length > 1 ? (
